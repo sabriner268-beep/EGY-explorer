@@ -281,10 +281,24 @@
     };
     const GUIDE_VIDEO_DURATION_MS = 6000;
 
-    // 1 إلى 14 داخل مجلد sign، ومن 15 إلى 27 داخل مجلد sign_2
+    // توزيع مجلدات لغة الإشارة السبعة مطابقاً تماماً لمجلد egypt-ar-site:
+    // 1-4: sign | 5-7: sign_1 | 8-11: sign_2 | 12-14: sign_3 | 15-18: sign_4 | 19-21: sign_5 | 22-24: sign_6 | 25-27: sign_7
+    function getSignFolder(id) {
+      const num = Number(id);
+      if (num >= 1 && num <= 4) return 'sign';
+      if (num >= 5 && num <= 7) return 'sign_1';
+      if (num >= 8 && num <= 11) return 'sign_2';
+      if (num >= 12 && num <= 14) return 'sign_3';
+      if (num >= 15 && num <= 18) return 'sign_4';
+      if (num >= 19 && num <= 21) return 'sign_5';
+      if (num >= 22 && num <= 24) return 'sign_6';
+      if (num >= 25 && num <= 27) return 'sign_7';
+      return 'sign';
+    }
+
     function getSignVideoSrc(id) {
       const num = Number(id);
-      const folder = num >= 15 ? 'sign_2' : 'sign';
+      const folder = getSignFolder(num);
       return `${folder}/${num}.mp4`;
     }
 
@@ -847,7 +861,7 @@
 
       const videoSrc = gov ? (gov.signVideo || getSignVideoSrc(gov.id)) : '';
       if (videoSrc) {
-        const folderName = Number(gov.id) >= 15 ? 'sign_2' : 'sign';
+        const folderName = getSignFolder(gov.id);
         signVideo.src = videoSrc;
         signVideo.load();
         signBox.classList.remove('hidden');
